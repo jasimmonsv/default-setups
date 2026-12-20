@@ -1,0 +1,47 @@
+# EditorConfig: https://editorconfig.org
+# Default for J.A. Simmons V projects. Copy to the repository root and add any project-specific
+# sections at the end (later sections override earlier ones for the files they match).
+
+root = true
+
+# Everything: UTF-8, Unix line endings, 4-space indents, tidy line ends.
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 4
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.py]
+max_line_length = 120
+
+# Web and config formats: 2 spaces, the convention across the JavaScript and YAML ecosystems.
+[*.{js,jsx,mjs,cjs,ts,tsx,svelte,vue,html,css,scss,json,jsonc,yml,yaml}]
+indent_size = 2
+
+# Markdown: two trailing spaces are a hard line break, so keep them.
+[*.{md,markdown}]
+trim_trailing_whitespace = false
+
+# Tabs are required by make.
+[{Makefile,makefile,GNUmakefile,*.mk}]
+indent_style = tab
+
+# Windows batch files need CRLF to run reliably in cmd.exe.
+[*.{bat,cmd}]
+end_of_line = crlf
+indent_style = tab
+
+# Windows PowerShell 5.1 misreads UTF-8 without a BOM when a script has non-ASCII characters.
+[*.{ps1,psm1,psd1}]
+charset = utf-8-bom
+end_of_line = crlf
+
+# Diffs and patches must stay byte-for-byte.
+[*.{diff,patch}]
+trim_trailing_whitespace = false
+insert_final_newline = false
+
+[LICENSE]
+insert_final_newline = false
